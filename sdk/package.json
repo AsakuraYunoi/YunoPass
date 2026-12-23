@@ -1,0 +1,35 @@
+{
+  "name": "@asakurayunoi/yunopass-sdk",
+  "version": "0.1.0",
+  "description": "YunoPass 无界面（Headless）TypeScript SDK：为自定义原生登录注册 UI 提供统一的 API 调用、校验规则、错误模型与令牌生命周期管理。",
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AsakuraYunoi/YunoPass",
+    "directory": "sdk"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test test/sdk.test.mjs",
+    "prepublishOnly": "npm run typecheck && npm run build"
+  },
+  "sideEffects": false
+}
